@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: #10b981;
+  --color-accent-foreground: #ffffff;
+  
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 2rem;
+  
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+:root {
+  --background: #050505;
+  --foreground: #f8fafc;
+  
+  --glass-bg: rgba(20, 20, 20, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.05);
+}
+
+@layer base {
+  * {
+    @apply border-white/5;
+  }
+  body {
+    @apply bg-[#050505] text-slate-50 min-h-screen selection:bg-emerald-500/30;
+    background-image: 
+      radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 100% 100%, rgba(6, 182, 212, 0.08) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-zinc-950/50 backdrop-blur-2xl border border-white/5 shadow-[0_0_50px_-12px_rgba(0,0,0,0.5)];
+  }
+  
+  .glass-input {
+    @apply bg-white/5 border border-white/5 backdrop-blur-md focus:border-emerald-500/30 focus:ring-4 focus:ring-emerald-500/5 transition-all outline-none;
+  }
+
+  .premium-gradient {
+    @apply bg-gradient-to-br from-emerald-400 via-emerald-500 to-cyan-500;
+  }
+  
+  .premium-button {
+    @apply bg-gradient-to-br from-emerald-500 to-cyan-600 hover:brightness-110 active:scale-[0.98] transition-all text-white font-semibold px-6 py-2.5 rounded-xl shadow-lg shadow-emerald-500/10;
+  }
+
+  .message-user {
+    @apply bg-emerald-500/10 border border-emerald-500/20 text-emerald-50 rounded-2xl rounded-tr-none px-4 py-3 shadow-sm;
+  }
+
+  .message-assistant {
+    @apply bg-white/5 border border-white/5 text-slate-300 rounded-2xl rounded-tl-none px-4 py-3;
+  }
+
+  .nav-blur {
+    @apply sticky top-0 z-50 bg-[#050505]/80 backdrop-blur-md border-b border-white/5;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/5 rounded-full hover:bg-white/10 transition-colors;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
